@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Fact Checker (FEVER)",
+  "version": "1.0.0",
+  "description": "Select a claim on any page and check it against Wikipedia with a model fine-tuned on FEVER.",
+  "action": { "default_popup": "popup.html", "default_title": "Check facts" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage"],
+  "host_permissions": ["https://*.hf.space/*"]
+}
