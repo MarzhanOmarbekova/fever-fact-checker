@@ -1,0 +1,17 @@
+# Python 3.13. Versions used for the final runs (Google Colab, NVIDIA T4, 30 Nov 2026).
+# torch / transformers / datasets are the exact Colab versions recorded in reports/*/environment.json;
+# the other packages are the versions the notebooks were tested with.
+torch==2.14.1
+transformers==5.22.1
+datasets==4.8.5
+accelerate==1.16.0
+peft==0.22.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+scikit-learn==1.9.1
+scipy==1.17.1
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+huggingface_hub==2.5.0
+# The demo app has its own requirements in space/requirements.txt.

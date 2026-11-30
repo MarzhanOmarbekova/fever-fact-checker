@@ -1,0 +1,7 @@
+model,val_macro_f1,val_accuracy,f1_SUPPORTS,f1_NOT ENOUGH INFO,f1_REFUTES,total_params,trainable_params,train_minutes,hardware
+"off-the-shelf NLI (reference, no training)",0.784,0.785,0.857,0.707,0.789,435M,0,0.0,Colab T4
+deberta-v3-large-lora,0.777,0.777,0.849,0.701,0.782,435M,3.4M,26.0,Colab T4
+deberta-v3-base-mnli,0.776,0.776,0.847,0.703,0.778,184M,184M,,Colab T4
+deberta-v3-base,0.762,0.762,0.833,0.693,0.759,184M,184M,10.6,Colab T4
+modernbert-base,0.733,0.733,0.805,0.676,0.718,150M,150M,,Kaggle T4
+claim-only (control),0.65,0.649,0.661,0.589,0.699,184M,184M,,Colab T4

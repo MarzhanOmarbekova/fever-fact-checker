@@ -1,0 +1,47 @@
+{
+  "experiment": "final model: deberta-v3-base-mnli fine-tuned on all FEVER-NLI training pairs",
+  "finished_utc": "2026-11-29T22:03:37+00:00",
+  "checkpoint": "/content/drive/MyDrive/fever-fact-checker/models/final_model",
+  "checkpoint_rule": "model after 1 full epoch (fixed in advance)",
+  "steps": 6511,
+  "train_minutes_including_evaluation": 74.4,
+  "train_runtime_s": 4464.5,
+  "peak_gpu_memory_gb": 11.38,
+  "parameters": 184424451,
+  "validation": {
+    "loss": 0.7682,
+    "accuracy": 0.7831,
+    "macro_f1": 0.7835,
+    "f1_SUPPORTS": 0.8528,
+    "f1_NOT ENOUGH INFO": 0.7102,
+    "f1_REFUTES": 0.7876
+  },
+  "config": {
+    "model": "MoritzLaurer/DeBERTa-v3-base-mnli",
+    "train_pairs": 208346,
+    "max_seq_length": 256,
+    "optimizer": "AdamW (betas 0.9/0.999, eps 1e-8)",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "lr_scheduler": "linear decay",
+    "warmup": "6% of steps",
+    "batch_size": 32,
+    "epochs": 1,
+    "loss": "cross-entropy with class weights {'SUPPORTS': 0.562, 'NOT ENOUGH INFO': 1.949, 'REFUTES': 1.414}",
+    "regularisation": "dropout 0.1 (model default), weight decay 0.01",
+    "early_stopping": "none (single epoch; curves checked for overfitting)",
+    "precision": "fp16 mixed precision",
+    "padding": "dynamic (DataCollatorWithPadding)",
+    "truncation": "longest_first at 256 tokens",
+    "seed": 42,
+    "eval_every_steps": 650,
+    "hardware": "Tesla T4"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "datasets": "4.8.5",
+    "gpu": "Tesla T4"
+  }
+}

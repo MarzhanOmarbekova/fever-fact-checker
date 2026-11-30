@@ -1,0 +1,186 @@
+{
+  "split": "test (held-out, scored once)",
+  "model": "/content/drive/MyDrive/fever-fact-checker/models/final_model",
+  "test": {
+    "accuracy": 0.7808780878,
+    "macro_precision": 0.7823215943,
+    "macro_recall": 0.7807667854,
+    "macro_f1": 0.7811234252,
+    "weighted_f1": 0.7813697029,
+    "n": 9999,
+    "precision_SUPPORTS": 0.8422451994,
+    "precision_NOT ENOUGH INFO": 0.6895056375,
+    "precision_REFUTES": 0.8152139461,
+    "recall_SUPPORTS": 0.8558991294,
+    "recall_NOT ENOUGH INFO": 0.7222895215,
+    "recall_REFUTES": 0.7641117053,
+    "f1_SUPPORTS": 0.8490172722,
+    "f1_NOT ENOUGH INFO": 0.7055169354,
+    "f1_REFUTES": 0.7888360681
+  },
+  "macro_f1_95ci": [
+    0.7729,
+    0.7886
+  ],
+  "accuracy_95ci": [
+    0.7724,
+    0.7887
+  ],
+  "baseline_differences": {
+    "TF-IDF + LogReg": {
+      "delta_macro_f1": 0.1798,
+      "95ci": [
+        0.1703,
+        0.1898
+      ]
+    },
+    "Claim-only TF-IDF + LogReg": {
+      "delta_macro_f1": 0.2265,
+      "95ci": [
+        0.2154,
+        0.2372
+      ]
+    }
+  },
+  "robustness": {
+    "full test": {
+      "n": 9999.0,
+      "macro_f1": 0.7811234252,
+      "accuracy": 0.7808780878
+    },
+    "without claims seen in validation/train": {
+      "n": 9783.0,
+      "macro_f1": 0.7806964582,
+      "accuracy": 0.7804354492
+    },
+    "without empty evidence": {
+      "n": 9124.0,
+      "macro_f1": 0.790949472,
+      "accuracy": 0.7972380535
+    },
+    "without both": {
+      "n": 8927.0,
+      "macro_f1": 0.7908213188,
+      "accuracy": 0.7970202756
+    }
+  },
+  "groups": {
+    "all": {
+      "n": 9999.0,
+      "accuracy": 0.7808780878,
+      "macro_f1": 0.7811234252,
+      "share REFUTES": 0.3366336634
+    },
+    "claim has a number/date": {
+      "n": 2100.0,
+      "accuracy": 0.7852380952,
+      "macro_f1": 0.7821411603,
+      "share REFUTES": 0.3976190476
+    },
+    "claim has no number": {
+      "n": 7899.0,
+      "accuracy": 0.7797189518,
+      "macro_f1": 0.7800825939,
+      "share REFUTES": 0.3204203064
+    },
+    "claim has negation": {
+      "n": 969.0,
+      "accuracy": 0.8565531476,
+      "macro_f1": 0.6119982725,
+      "share REFUTES": 0.8482972136
+    },
+    "claim has no negation": {
+      "n": 9030.0,
+      "accuracy": 0.7727574751,
+      "macro_f1": 0.7697459336,
+      "share REFUTES": 0.2817275748
+    },
+    "evidence 1-20 words": {
+      "n": 998.0,
+      "accuracy": 0.8116232465,
+      "macro_f1": 0.8154214725,
+      "share REFUTES": 0.3837675351
+    },
+    "evidence > 50 words": {
+      "n": 3972.0,
+      "accuracy": 0.7958207452,
+      "macro_f1": 0.770904185,
+      "share REFUTES": 0.3489425982
+    },
+    "claim/evidence word overlap < 30%": {
+      "n": 1130.0,
+      "accuracy": 0.6265486726,
+      "macro_f1": 0.4465584064,
+      "share REFUTES": 0.2787610619
+    },
+    "word overlap >= 70%": {
+      "n": 5130.0,
+      "accuracy": 0.8155945419,
+      "macro_f1": 0.7896637377,
+      "share REFUTES": 0.2908382066
+    }
+  },
+  "calibration": [
+    {
+      "confidence": "0.33-0.50",
+      "n": 128,
+      "share": 0.0128012801,
+      "mean confidence": 0.4649292231,
+      "accuracy": 0.421875
+    },
+    {
+      "confidence": "0.50-0.70",
+      "n": 1067,
+      "share": 0.1067106711,
+      "mean confidence": 0.6066278815,
+      "accuracy": 0.541705717
+    },
+    {
+      "confidence": "0.70-0.90",
+      "n": 2158,
+      "share": 0.2158215822,
+      "mean confidence": 0.8211275339,
+      "accuracy": 0.703429101
+    },
+    {
+      "confidence": "0.90-0.99",
+      "n": 4736,
+      "share": 0.4736473647,
+      "mean confidence": 0.9575045705,
+      "accuracy": 0.8697212838
+    },
+    {
+      "confidence": "0.99-1.00",
+      "n": 1910,
+      "share": 0.1910191019,
+      "mean confidence": 0.9962361455,
+      "accuracy": 0.8057591623
+    }
+  ],
+  "ece": 0.1108,
+  "confusion_matrix": [
+    [
+      2851,
+      387,
+      93
+    ],
+    [
+      427,
+      2385,
+      490
+    ],
+    [
+      107,
+      687,
+      2572
+    ]
+  ],
+  "speed": {
+    "hardware": "Tesla T4",
+    "latency_ms_single_pair_median": 25.7,
+    "latency_ms_single_pair_p95": 33.7,
+    "throughput_pairs_per_s_batch64": 391.0,
+    "parameters": 184424451,
+    "weights_mb_fp32": 704
+  }
+}

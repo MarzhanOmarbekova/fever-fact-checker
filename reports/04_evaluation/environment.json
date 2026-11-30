@@ -1,0 +1,6 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "hardware": "Tesla T4"
+}
